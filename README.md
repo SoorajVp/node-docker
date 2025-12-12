@@ -1,102 +1,129 @@
-Node.js + Docker Sample Project
+# Node.js + Docker Sample Project
 
-This is a simple Node.js application that runs inside a Docker container using an Express.js server.
+This is a simple Node.js application running inside a Docker container. The project demonstrates how to containerize a basic Express.js server and run it using Docker.
 
-1. Project Structure
+---
+
+## 📁 Project Structure
+
+```
 .
 ├── server.js
 ├── package.json
 ├── package-lock.json
 ├── Dockerfile
 └── README.md
+```
 
-2. Features
+---
 
-Simple Express.js server
+## 📦 What This Project Does
 
-Runs fully inside Docker
+* Runs a simple Express server on port **3000**
+* Responds with `"Hello from Docker + Node.js!"` when accessing the root URL
+* Uses the official **Node.js 18 Alpine** Docker image (lightweight)
+* Installs only production dependencies
+* Demonstrates a minimal but proper Docker workflow
 
-Uses lightweight Node.js 18 Alpine image
+---
 
-Exposes port 3000
+## 🛠️ Requirements
 
-Installs only production dependencies
+Make sure you have:
 
-3. Requirements
+* **Node.js** (optional, only needed if you want to run without Docker)
+* **Docker** installed on your machine
+  👉 [https://www.docker.com/get-started](https://www.docker.com/get-started)
 
-Docker installed
+---
 
-Node.js installed (optional for running locally)
+## ▶️ Running the App Without Docker (Optional)
 
-4. Run Locally (Without Docker)
+```bash
 npm install
 node server.js
+```
 
+The server will start at:
 
-Open in browser:
-
+```
 http://localhost:3000
+```
 
-5. Run With Docker
-Step 1 — Build the Docker Image
+---
+
+## 🐳 Running the App With Docker
+
+### 1️⃣ Build the Docker Image
+
+```bash
 docker build -t node-docker-sample .
+```
 
-Step 2 — Run the Docker Container
+### 2️⃣ Run the Docker Container
+
+```bash
 docker run -p 3000:3000 node-docker-sample
+```
 
+Now visit:
 
-Then visit:
-
+```
 http://localhost:3000
-
+```
 
 You should see:
 
+```
 Hello from Docker + Node.js!
+```
 
-6. Dockerfile (for reference)
-FROM node:18-alpine
-WORKDIR /usr/src/app
-COPY package*.json ./
-RUN npm install --production
-COPY . .
-EXPOSE 3000
-CMD ["node", "server.js"]
+---
 
-7. Example server.js (for reference)
-const express = require("express");
-const app = express();
-const PORT = process.env.PORT || 3000;
+## 📝 Dockerfile Overview
 
-app.get("/", (req, res) => {
-    res.send("Hello from Docker + Node.js!");
-});
+Your Dockerfile consists of:
 
-app.listen(PORT, () => {
-    console.log(`Server running on http://localhost:${PORT}`);
-});
+* Using `node:18-alpine`
+* Setting working directory
+* Installing only production dependencies
+* Copying your application files
+* Exposing port 3000
+* Running `node server.js`
 
-8. Docker Cleanup (Optional)
+---
+
+## 🧹 Cleaning Up Docker Images & Containers (Optional)
 
 List all containers:
 
+```bash
 docker ps -a
+```
 
+Stop a running container:
 
-Stop a container:
-
+```bash
 docker stop <container_id>
-
+```
 
 Remove a container:
 
+```bash
 docker rm <container_id>
+```
 
+Remove the image:
 
-Remove an image:
-
+```bash
 docker rmi node-docker-sample
+```
 
-9. Notes
+---
 
-This is a minimal setup ideal for learning how to run Node.js applications inside Docker. You can extend it with additional routes, environment variables, or multi-stage Docker builds later.
+## 📌 Notes
+
+* This project is a minimal example, perfect for testing Docker with Node.js.
+* Can be extended with routes, middlewares, environment variables, and more.
+
+---
